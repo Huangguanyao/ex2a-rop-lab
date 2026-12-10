@@ -1,0 +1,4 @@
+Local training target: ret2shellcode
+shellcode page: 0x13370000
+SHELLCODE (send exactly 256 bytes)> [+] RET2SHELLCODE_OK
+target exit code: 0

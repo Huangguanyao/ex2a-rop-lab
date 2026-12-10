@@ -1,0 +1,3 @@
+puts leak: 0x7fffff2796a0; libc base: 0x7fffff20a000; system: 0x7fffff24f3a0; /bin/sh: 0x7fffff396e57
+RET2LIBC_OK
+target exit code: 0

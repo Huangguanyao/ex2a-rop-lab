@@ -1,0 +1,2 @@
+Local training target: ret2syscall; input> 
+[+] RET2SYSCALL_OK: write(1, proof, n)

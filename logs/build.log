@@ -1,0 +1,31 @@
+rm -rf bin
+mkdir -p bin
+gcc -O0 -g -fno-stack-protector -fno-pie -no-pie -U_FORTIFY_SOURCE -z noexecstack -Wall src/ret2text.c -o bin/ret2text
+src/ret2text.c: In function 'main':
+src/ret2text.c:15:5: warning: implicit declaration of function 'gets' [-Wimplicit-function-declaration]
+     gets(buf); /* intentional stack overflow for this isolated lab */
+     ^
+/tmp/ccMwZQ10.o: In function `main':
+/lab/src/ret2text.c:15: warning: the `gets' function is dangerous and should not be used.
+gcc -O0 -g -fno-stack-protector -fno-pie -no-pie -U_FORTIFY_SOURCE -z noexecstack -Wall -z execstack src/ret2shellcode.c -o bin/ret2shellcode
+src/ret2shellcode.c: In function 'main':
+src/ret2shellcode.c:19:5: warning: implicit declaration of function 'gets' [-Wimplicit-function-declaration]
+     gets(buf); /* intentional stack overflow; return into the mapped page */
+     ^
+/tmp/ccSUkdnb.o: In function `main':
+/lab/src/ret2shellcode.c:19: warning: the `gets' function is dangerous and should not be used.
+gcc -O0 -g -fno-stack-protector -fno-pie -no-pie -U_FORTIFY_SOURCE -z noexecstack -Wall src/ret2syscall.c src/gadgets.S -o bin/ret2syscall
+src/ret2syscall.c: In function 'main':
+src/ret2syscall.c:12:5: warning: implicit declaration of function 'gets' [-Wimplicit-function-declaration]
+     gets(buf); /* intentional stack overflow for ROP practice */
+     ^
+/tmp/ccqOujxq.o: In function `main':
+/lab/src/ret2syscall.c:12: warning: the `gets' function is dangerous and should not be used.
+gcc -O0 -g -fno-stack-protector -fno-pie -no-pie -U_FORTIFY_SOURCE -z noexecstack -Wall src/ret2libc.c src/gadgets.S -o bin/ret2libc
+src/ret2libc.c: In function 'main':
+src/ret2libc.c:13:5: warning: implicit declaration of function 'gets' [-Wimplicit-function-declaration]
+     gets(buf); /* intentional stack overflow; first stage leaks puts@GOT */
+     ^
+/tmp/ccpTVzJH.o: In function `main':
+/lab/src/ret2libc.c:13: warning: the `gets' function is dangerous and should not be used.
+gcc -O0 -g -fno-stack-protector -fno-pie -no-pie -U_FORTIFY_SOURCE -z noexecstack -Wall src/ret2csu.c -o bin/ret2csu

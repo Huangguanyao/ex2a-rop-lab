@@ -1,0 +1,3 @@
+Local training target: ret2text; input> 
+normal return
+[+] RET2TEXT_OK: control flow reached win()
